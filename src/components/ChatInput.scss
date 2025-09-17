@@ -1,0 +1,243 @@
+.chat-input-container {
+  background: white;
+  border-top: 1px solid #e9ecef;
+  padding: 16px;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+}
+
+.chat-input-form {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 24px;
+  padding: 8px 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+
+  &:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  &:hover {
+    border-color: #dee2e6;
+  }
+}
+
+.chat-textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 8px 12px;
+  resize: none;
+  max-height: 120px;
+  min-height: 20px;
+  font-family: inherit;
+  color: #333;
+
+  &::placeholder {
+    color: #999;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #999;
+  }
+}
+
+.send-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 8px;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background: #e9ecef;
+    color: #999;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  svg {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover:not(:disabled) svg {
+    transform: translateX(1px);
+  }
+}
+
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.character-count {
+  font-weight: 500;
+
+  &.warning {
+    color: #f39c12;
+  }
+
+  &.error {
+    color: #e74c3c;
+  }
+}
+
+.input-hint {
+  font-style: italic;
+}
+
+// Loading state
+.input-wrapper.loading {
+  .chat-textarea {
+    opacity: 0.6;
+  }
+
+  .send-button {
+    background: #e9ecef;
+    color: #999;
+    cursor: not-allowed;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top: 2px solid #999;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    svg {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .chat-input-container {
+    padding: 12px;
+  }
+
+  .input-wrapper {
+    padding: 6px 10px;
+  }
+
+  .chat-textarea {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+
+  .send-button {
+    width: 36px;
+    height: 36px;
+    margin-left: 6px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .input-footer {
+    font-size: 0.7rem;
+    margin-top: 6px;
+  }
+
+  .input-hint {
+    display: none; // Hide hint on mobile to save space
+  }
+}
+
+// Dark mode support (if needed)
+@media (prefers-color-scheme: dark) {
+  .chat-input-container {
+    background: #1a1a1a;
+    border-top-color: #333;
+  }
+
+  .input-wrapper {
+    background: #2d2d2d;
+    border-color: #444;
+
+    &:focus-within {
+      border-color: #667eea;
+    }
+
+    &:hover {
+      border-color: #555;
+    }
+  }
+
+  .chat-textarea {
+    color: #fff;
+
+    &::placeholder {
+      color: #aaa;
+    }
+  }
+
+  .input-footer {
+    color: #aaa;
+  }
+}
